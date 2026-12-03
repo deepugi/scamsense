@@ -2,7 +2,7 @@
 
 **Paste a suspicious text, email or WhatsApp message. ScamSense points out the warning signs and explains each one in plain English.**
 
-🔗 **Live:** SITE_URL
+🔗 **Live:** https://scamsense-seven.vercel.app
 
 ![ScamSense preview](og-image.png)
 
@@ -46,7 +46,7 @@ ScamSense is a single, dependency-free HTML file.
 ## Run it locally
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/scamsense.git
+git clone https://github.com/deepugi/scamsense.git
 cd scamsense
 open index.html      # macOS  (or just double-click the file)
 ```
