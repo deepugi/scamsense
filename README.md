@@ -2,7 +2,7 @@
 
 **Paste a suspicious text, email or WhatsApp message. ScamSense points out the warning signs and explains each one in plain English.**
 
-🔗 **Live:** https://scamsense-check.vercel.app
+🔗 **Live:** [scamsense-check.vercel.app](https://scamsense-check.vercel.app)
 
 ![ScamSense preview](og-image.png)
 
