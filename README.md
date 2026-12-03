@@ -15,6 +15,7 @@ Fake toll notices, "package on hold" texts, "Hi Mom, this is my new number" mess
 
 - **Instant verdict:** Likely scam / Be careful / No common signs, with a risk meter
 - **12 categories of warning signs**, each explained in plain language: urgency, unusual payment methods (gift cards, crypto, Zelle), requests for codes or SSNs, threats (arrest, deportation), government impersonation, secrecy, "new number" family tricks, too-good-to-be-true offers, fake delivery and toll notices, moving you to WhatsApp or Telegram, easy-money jobs, generic greetings
+- **Fake email detection:** spots senders pretending to be a company (PayPal from a Gmail address, look-alike domains), hidden Reply-To addresses, and reads SPF, DKIM and DMARC results from pasted email headers
 - **Link analysis:** shows the real website behind each link and catches look-alike domains (`usps.com-redelivery.info`, `paypa1-secure…`), brand/link mismatches, shortened links, risky domain endings, IP addresses, punycode and non-https links
 - **AI second opinion (optional):** Claude reviews the message to catch new or cleverly worded scams, and reads messages in **any language**
 - **4 languages:** full interface and explanations in English, Spanish, Hindi and Telugu

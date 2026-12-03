@@ -43,6 +43,35 @@ function link(raw, ment) {
   return { u, h, reg, iss };
 }
 
+// Email sender check: who really sent it, Reply-To tricks, and SPF/DKIM/DMARC results from pasted headers.
+const FREE = new Set(['gmail.com', 'googlemail.com', 'yahoo.com', 'ymail.com', 'outlook.com', 'hotmail.com', 'live.com', 'msn.com', 'aol.com', 'icloud.com', 'me.com', 'proton.me', 'protonmail.com', 'gmx.com', 'mail.com', 'yandex.com', 'zoho.com']);
+const ADDR = /([^\s<>"@,;:]+@([a-z0-9-]+(?:\.[a-z0-9-]+)+))/i;
+function header(txt, name) { const m = txt.match(new RegExp('^\\s*' + name + '\\s*:\\s*(.+)$', 'im')); return m ? m[1].trim() : ''; }
+function sender(txt, ment) {
+  let line = header(txt, 'From');
+  if (!line) { const m = txt.match(/^[^\n<>]{0,60}<[^\s<>@]+@[a-z0-9.-]+\.[a-z]{2,}>/im); if (m) line = m[0].trim(); }
+  const am = line.match(ADDR); if (!am) return null;
+  const addr = am[1].toLowerCase(), dom = am[2].toLowerCase(), reg = regDom(dom);
+  const name = line.replace(am[0], '').replace(/[<>"]/g, '').trim();
+  const iss = [], good = [];
+  // Only the display name counts as "claiming" a brand: a friend's Gmail that mentions "my Amazon order" is fine.
+  const nm = name + (/[:]$/.test(name) ? '' : ':');
+  const claimed = (MENT.find(([, r]) => r.test(nm)) || [])[0] || null;
+  const domBrand = (() => { const toks = [...dom.split(/[.-]/), ...deSub(dom).split(/[.-]/)], cmp = dom.replace(/[.-]/g, '') + ' ' + deSub(dom).replace(/[.-]/g, ''); for (const b in BR) if ((b.length <= 4 ? toks.includes(b) : cmp.includes(b)) && !isOff(dom, b)) return b; return null; })();
+  if (domBrand) iss.push(['slook', 4, { b: NM[domBrand], r: reg }]);
+  else if (claimed && !isOff(dom, claimed)) iss.push(FREE.has(reg) ? ['free', 4, { b: NM[claimed], r: reg }] : ['smism', 3, { b: NM[claimed], r: reg }]);
+  const rt = header(txt, 'Reply-To').match(ADDR);
+  if (rt && regDom(rt[2].toLowerCase()) !== reg) iss.push(['reply', 2, { r: rt[1].toLowerCase() }]);
+  const auth = (txt.match(/^\s*(Authentication-Results|ARC-Authentication-Results|Received-SPF)\s*:[\s\S]*?(?=^\S|\n\n|$(?![\s\S]))/gim) || []).join(' ').toLowerCase();
+  if (auth) {
+    if (/spf=(fail|softfail)|received-spf:\s*(fail|softfail)/.test(auth)) iss.push(['spf', 3]);
+    if (/dkim=fail/.test(auth)) iss.push(['dkim', 2]);
+    if (/dmarc=fail/.test(auth)) iss.push(['dmarc', 3]);
+    if (/dmarc=pass/.test(auth) && !/=(fail|softfail)/.test(auth)) good.push('auth');
+  }
+  return { name, addr, dom, reg, iss, good, hasAuth: !!auth };
+}
+
 // Share of letters in Indic scripts (Devanagari, Telugu, Tamil, Kannada, Bengali, Gujarati, Gurmukhi, Malayalam)
 // or other non-Latin scripts. The rules only understand English, so we tell the user to use the AI check.
 function foreign(txt) {
@@ -61,18 +90,20 @@ function check(txt) {
   const ment = MENT.filter(([, r]) => r.test(txt)).map(([b]) => b);
   const links = []; URLRE.lastIndex = 0; let m;
   while ((m = URLRE.exec(txt))) { if (txt[m.index - 1] === '@') continue; const L = link(m[0], ment); if (!L) continue; links.push(L); ranges.push({ s: m.index, e: m.index + L.u.length, k: L.iss.length ? 'r' : 'b', f: 'link' }); }
-  const good = [];
+  const snd = sender(txt, ment);
+  const good = snd ? [...snd.good] : [];
   if (/\b(do not|don'?t|never) share (this|the|your) (code|otp|pin|passcode)\b/i.test(txt)) good.push('code');
   if (/\b(we|will) never (call|ask|text|email)\b/i.test(txt)) good.push('never');
   let sc = flags.reduce((a, f) => a + f.w, 0);
   const has = k => flags.some(f => f.k === k);
   if (has('pay') && (has('urg') || has('secret') || has('gov') || has('threat'))) sc += 2;
   sc += Math.min(6, links.reduce((a, L) => a + L.iss.reduce((b, i) => b + i[1], 0), 0));
+  if (snd) sc += Math.min(6, snd.iss.reduce((a, i) => a + i[1], 0));
   sc = Math.max(0, sc - good.length * 2);
   let lv = sc >= 6 ? 'red' : sc >= 3 ? 'amb' : 'grn';
-  if (links.some(L => L.iss.some(i => i[1] >= 4))) lv = 'red';
+  if (links.some(L => L.iss.some(i => i[1] >= 4)) || (snd && snd.iss.some(i => i[1] >= 4))) lv = 'red';
   flags.sort((a, b) => b.w - a.w);
-  return { flags, links, good, sc, lv, ranges, foreign: foreign(txt) };
+  return { flags, links, sender: snd, good, sc, lv, ranges, foreign: foreign(txt) };
 }
 
 const api = { check };

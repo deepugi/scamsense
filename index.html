@@ -190,7 +190,8 @@ const S = [
   `USCIS NOTICE: Dear customer, your immigration file has an error. Failure to pay the $980 correction fee via Zelle today will result in deportation. Do not tell anyone until the case is closed. Call Officer Daniels at 202-555-0147.`,
   `Chase: Your one-time verification code is 482913. Don't share this code with anyone. We will never call you to ask for it.`,
   `బ్యాంక్ అలర్ట్: మీ ఖాతా ఈరోజు రాత్రి బ్లాక్ అవుతుంది. ఆపాలంటే వెంటనే మీకు వచ్చిన OTPని ఈ నంబర్‌కు పంపండి: 202-555-0183. ఎవరికీ చెప్పకండి.`,
-  `प्रिय उपभोक्ता, आपका पिछले महीने का बिजली बिल अपडेट नहीं हुआ है। आज रात 9:30 बजे आपका बिजली कनेक्शन काट दिया जाएगा। तुरंत बिजली अधिकारी से संपर्क करें: 202-555-0129`
+  `प्रिय उपभोक्ता, आपका पिछले महीने का बिजली बिल अपडेट नहीं हुआ है। आज रात 9:30 बजे आपका बिजली कनेक्शन काट दिया जाएगा। तुरंत बिजली अधिकारी से संपर्क करें: 202-555-0129`,
+  `From: PayPal Service <paypal.resolution.team@gmail.com>\nReply-To: case-review@paypal-resolve.help\nSubject: Your account has been limited\n\nDear customer,\nWe noticed unusual activity and your account has been limited. To restore access, verify your account within 24 hours:\nhttps://paypal.com.account-restore.click/login\n\nPayPal Security Team`
 ];
 
 let cur = null, ai = null, aiBusy = false, sel = -1;
@@ -238,6 +239,10 @@ function render() {
   let h = `<div class="vd" style="--c:${COL[lv]}"><div class="stamp">${esc(v[0])}</div><div class="sum"><b>${esc(v[1])}</b><span>${esc(fmt(t.ui.count, { s: r.flags.length, l: r.links.length }))}</span><div class="meter" role="img" aria-label="${on}/10">${Array.from({ length: 10 }, (_, i) => `<i class="${i < on ? 'on' : ''}"></i>`).join('')}</div></div></div><div class="body">`;
   if (r.foreign && lv !== 'unk') h += `<p class="foreign">${esc(t.ui.foreign)}</p>`;
   if (r.foreign) h += `<div id="aibox">${aiHtml()}</div>`;
+  if (r.sender) {
+    const sd = r.sender, i = sd.addr.lastIndexOf(sd.reg);
+    h += `<div><h3>${esc(t.ui.sender)}</h3><div class="lk"><div>${sd.name ? `<b>${esc(sd.name)}</b><br>` : ''}<code>${esc(sd.addr.slice(0, i))}<b>${esc(sd.reg)}</b></code><ul>${sd.iss.length ? sd.iss.map(x => `<li>${esc(fmt(t.snd[x[0]], x[2]))}</li>`).join('') : `<li class="fine">${esc(t.snd.fine)}</li>`}</ul></div></div>${sd.hasAuth ? '' : `<p class="note">${esc(t.ui.senderNote)}</p>`}</div>`;
+  }
   if (r.flags.length) h += `<div><h3>${esc(t.ui.signs)}</h3><ul class="fl">${r.flags.map(f => `<li style="--fc:${f.w >= 3 ? 'var(--red)' : 'var(--amb)'}"><b>${esc(t.f[f.k][0])}</b><div class="hits">${f.hits.map(x => `<q>${esc(x)}</q>`).join('')}</div><p>${esc(t.f[f.k][1])}</p></li>`).join('')}</ul></div>`;
   if (r.links.length) h += `<div><h3>${esc(t.ui.links)}</h3><div class="lk">${r.links.map(L => { const i = L.h.lastIndexOf(L.reg); const rest = L.u.slice(L.u.toLowerCase().indexOf(L.h) + L.h.length); return `<div><code>${esc(L.h.slice(0, i))}<b>${esc(L.reg)}</b>${esc(rest)}</code><ul>${L.iss.length ? L.iss.map(x => `<li>${esc(fmt(t.link[x[0]], x[2]))}</li>`).join('') : `<li class="fine">${esc(t.link.fine)}</li>`}</ul></div>`; }).join('')}</div><p class="note">${esc(t.ui.linksNote)}</p></div>`;
   if (r.good.length) h += `<div><h3>${esc(t.ui.good)}</h3><ul class="fl">${r.good.map(g => `<li><b>${esc(t.good[g][0])}</b><p>${esc(t.good[g][1])}</p></li>`).join('')}</ul></div>`;
@@ -265,6 +270,7 @@ async function copy() {
   if (!cur) return; const { r } = cur, t = T(), b = $('#cp');
   const lv = r.foreign && r.lv === 'grn' ? 'unk' : r.lv;
   let s = `ScamSense: ${t.v[lv][0]}\n${t.v[lv][1]}\n`;
+  if (r.sender && r.sender.iss.length) s += `\n${t.ui.sender} (${r.sender.addr}):\n${r.sender.iss.map(i => `- ${fmt(t.snd[i[0]], i[2])}`).join('\n')}\n`;
   if (r.flags.length) s += `\n${t.ui.signs}:\n${r.flags.map(f => `- ${t.f[f.k][0]} (“${f.hits[0]}”)`).join('\n')}\n`;
   const li = r.links.flatMap(L => L.iss.map(i => `- ${fmt(t.link[i[0]], i[2])}`));
   if (li.length) s += `\n${t.ui.links}:\n${li.join('\n')}\n`;

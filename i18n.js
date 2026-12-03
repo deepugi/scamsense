@@ -17,7 +17,8 @@ en: {
     markedNote: 'Red: strong warning sign. Amber: be careful. Hover or tap a mark to see why.',
     todo: 'What to do', copy: 'Copy result to send to family', copied: 'Copied ✓',
     copyFail: 'Copy not allowed here: select the text instead',
-    foreign: 'This message isn’t in English, so the basic check can’t read it well. Use the AI second opinion below.'
+    foreign: 'This message isn’t in English, so the basic check can’t read it well. Use the AI second opinion below.',
+    sender: "Sender", senderNote: "For a deeper check, paste the full email headers. In Gmail: ⋮ → Show original. In Outlook: … → View → View message source."
   },
   ai: {
     title: 'AI second opinion',
@@ -71,11 +72,22 @@ en: {
     http: 'Not a secure (https) link', long: 'Unusually long or hyphenated address',
     fine: 'No known problems, but that doesn’t prove it’s safe.'
   },
+  snd: {
+    slook: "Sender pretends to be {b}, but the email comes from {r}",
+    free: "Claims to be {b}, but was sent from a free {r} account. Real companies don’t do this.",
+    smism: "Says it’s from {b}, but the email comes from {r}",
+    reply: "Your reply would secretly go to a different address: {r}",
+    spf: "Failed the SPF check: this server isn’t allowed to send email for this domain",
+    dkim: "Failed the DKIM check: the email’s digital signature doesn’t match",
+    dmarc: "Failed the DMARC check: the sender’s own domain says this email is not genuine",
+    fine: "No problems found with the sender."
+  },
   good: {
+    auth: ["Passed email security checks (SPF, DKIM, DMARC)", "The email really came from the domain shown. That proves who sent it, not that the message is honest."],
     code: ['Tells you not to share the code', 'Normal one-time code messages say this. Still: never read the code out to anyone who calls or texts asking for it.'],
     never: ['Says they will never ask for your details', 'Real companies often add this line. Scammers sometimes copy it, so still check the sender and any link.']
   },
-  ex: ['Unpaid toll', 'Boss needs gift cards', '“Hi Mom” new number', 'Package on hold', 'Immigration threat', 'Real bank code', 'Telugu bank message', 'Hindi electricity bill']
+  ex: ['Unpaid toll', 'Boss needs gift cards', '“Hi Mom” new number', 'Package on hold', 'Immigration threat', 'Real bank code', 'Telugu bank message', 'Hindi electricity bill', "Fake PayPal email"]
 },
 
 es: {
@@ -94,7 +106,8 @@ es: {
     markedNote: 'Rojo: alerta fuerte. Ámbar: tenga cuidado. Toque una marca para ver por qué.',
     todo: 'Qué hacer', copy: 'Copiar resultado para enviar a la familia', copied: 'Copiado ✓',
     copyFail: 'No se permite copiar aquí: seleccione el texto',
-    foreign: 'Este mensaje no está en inglés, así que la revisión básica no lo lee bien. Use la segunda opinión con IA de abajo.'
+    foreign: 'Este mensaje no está en inglés, así que la revisión básica no lo lee bien. Use la segunda opinión con IA de abajo.',
+    sender: "Remitente", senderNote: "Para una revisión más profunda, pegue los encabezados completos del correo. En Gmail: ⋮ → Mostrar original. En Outlook: … → Ver → Ver código fuente del mensaje."
   },
   ai: {
     title: 'Segunda opinión con IA',
@@ -148,11 +161,22 @@ es: {
     http: 'No es un enlace seguro (https)', long: 'Dirección inusualmente larga o con guiones',
     fine: 'Sin problemas conocidos, pero eso no prueba que sea seguro.'
   },
+  snd: {
+    slook: "El remitente se hace pasar por {b}, pero el correo viene de {r}",
+    free: "Dice ser {b}, pero se envió desde una cuenta gratuita de {r}. Las empresas reales no hacen esto.",
+    smism: "Dice ser de {b}, pero el correo viene de {r}",
+    reply: "Su respuesta iría en secreto a otra dirección: {r}",
+    spf: "No pasó la verificación SPF: este servidor no puede enviar correos por este dominio",
+    dkim: "No pasó la verificación DKIM: la firma digital del correo no coincide",
+    dmarc: "No pasó la verificación DMARC: el propio dominio del remitente dice que este correo no es auténtico",
+    fine: "No encontramos problemas con el remitente."
+  },
   good: {
+    auth: ["Pasó los controles de seguridad del correo (SPF, DKIM, DMARC)", "El correo realmente vino del dominio que muestra. Eso prueba quién lo envió, no que el mensaje sea honesto."],
     code: ['Le dice que no comparta el código', 'Los mensajes normales de códigos lo dicen. Aun así, nunca le dé el código a nadie que llame o escriba pidiéndolo.'],
     never: ['Dice que nunca le pedirán sus datos', 'Las empresas reales suelen añadir esta frase. A veces los estafadores la copian, así que revise igual el remitente y los enlaces.']
   },
-  ex: ['Peaje sin pagar', 'Jefe pide tarjetas de regalo', '“Hola mamá”, número nuevo', 'Paquete retenido', 'Amenaza de inmigración', 'Código real del banco', 'Mensaje de banco en telugu', 'Factura de luz en hindi']
+  ex: ['Peaje sin pagar', 'Jefe pide tarjetas de regalo', '“Hola mamá”, número nuevo', 'Paquete retenido', 'Amenaza de inmigración', 'Código real del banco', 'Mensaje de banco en telugu', 'Factura de luz en hindi', "Correo falso de PayPal"]
 },
 
 hi: {
@@ -171,7 +195,8 @@ hi: {
     markedNote: 'लाल: गंभीर चेतावनी। पीला: सावधान रहें। वजह देखने के लिए निशान पर टैप करें।',
     todo: 'क्या करें', copy: 'परिवार को भेजने के लिए नतीजा कॉपी करें', copied: 'कॉपी हो गया ✓',
     copyFail: 'यहां कॉपी की अनुमति नहीं: टेक्स्ट को चुनकर कॉपी करें',
-    foreign: 'यह मैसेज अंग्रेज़ी में नहीं है, इसलिए बेसिक जांच इसे ठीक से नहीं पढ़ पाती। नीचे AI से दूसरी राय लें।'
+    foreign: 'यह मैसेज अंग्रेज़ी में नहीं है, इसलिए बेसिक जांच इसे ठीक से नहीं पढ़ पाती। नीचे AI से दूसरी राय लें।',
+    sender: "भेजने वाला", senderNote: "गहरी जांच के लिए ईमेल के पूरे हेडर पेस्ट करें। Gmail में: ⋮ → Show original. Outlook में: … → View → View message source."
   },
   ai: {
     title: 'AI से दूसरी राय',
@@ -225,11 +250,22 @@ hi: {
     http: 'सुरक्षित (https) लिंक नहीं है', long: 'असामान्य रूप से लंबा या हाइफ़न वाला पता',
     fine: 'कोई ज्ञात समस्या नहीं, पर इससे यह पक्का सुरक्षित साबित नहीं होता।'
   },
+  snd: {
+    slook: "भेजने वाला {b} होने का दिखावा कर रहा है, पर ईमेल {r} से आया है",
+    free: "खुद को {b} बताता है, पर ईमेल मुफ्त {r} अकाउंट से भेजा गया है। असली कंपनियां ऐसा नहीं करतीं।",
+    smism: "कहता है कि {b} की ओर से है, पर ईमेल {r} से आया है",
+    reply: "आपका जवाब चुपचाप किसी दूसरे पते पर जाएगा: {r}",
+    spf: "SPF जांच में फेल: इस सर्वर को इस डोमेन की ओर से ईमेल भेजने की अनुमति नहीं है",
+    dkim: "DKIM जांच में फेल: ईमेल का डिजिटल सिग्नेचर मेल नहीं खाता",
+    dmarc: "DMARC जांच में फेल: भेजने वाले का अपना डोमेन कहता है कि यह ईमेल असली नहीं है",
+    fine: "भेजने वाले में कोई समस्या नहीं मिली।"
+  },
   good: {
+    auth: ["ईमेल सुरक्षा जांच पास (SPF, DKIM, DMARC)", "ईमेल सच में दिखाए गए डोमेन से आया है। इससे साबित होता है कि किसने भेजा, यह नहीं कि मैसेज ईमानदार है।"],
     code: ['कोड किसी को न बताने को कहता है', 'असली OTP मैसेज यही कहते हैं। फिर भी, कॉल या मैसेज करके कोड मांगने वाले को कभी कोड न बताएं।'],
     never: ['कहता है कि वे कभी आपकी जानकारी नहीं मांगेंगे', 'असली कंपनियां अक्सर यह लाइन जोड़ती हैं। ठग कभी-कभी इसे कॉपी करते हैं, इसलिए भेजने वाले और लिंक की जांच फिर भी करें।']
   },
-  ex: ['बकाया टोल', 'बॉस को गिफ्ट कार्ड चाहिए', '“हाय मॉम”, नया नंबर', 'पार्सल रुका हुआ', 'इमिग्रेशन की धमकी', 'असली बैंक कोड', 'तेलुगु बैंक मैसेज', 'हिंदी बिजली बिल']
+  ex: ['बकाया टोल', 'बॉस को गिफ्ट कार्ड चाहिए', '“हाय मॉम”, नया नंबर', 'पार्सल रुका हुआ', 'इमिग्रेशन की धमकी', 'असली बैंक कोड', 'तेलुगु बैंक मैसेज', 'हिंदी बिजली बिल', "नकली PayPal ईमेल"]
 },
 
 te: {
@@ -248,7 +284,8 @@ te: {
     markedNote: 'ఎరుపు: బలమైన హెచ్చరిక. పసుపు: జాగ్రత్త. కారణం చూడటానికి గుర్తుపై నొక్కండి.',
     todo: 'ఏమి చేయాలి', copy: 'కుటుంబానికి పంపడానికి ఫలితాన్ని కాపీ చేయండి', copied: 'కాపీ అయింది ✓',
     copyFail: 'ఇక్కడ కాపీ అనుమతి లేదు: టెక్స్ట్‌ను ఎంచుకుని కాపీ చేయండి',
-    foreign: 'ఈ మెసేజ్ ఇంగ్లీష్‌లో లేదు, కాబట్టి ప్రాథమిక తనిఖీ దీన్ని సరిగ్గా చదవలేదు. కింద AI రెండో అభిప్రాయం తీసుకోండి.'
+    foreign: 'ఈ మెసేజ్ ఇంగ్లీష్‌లో లేదు, కాబట్టి ప్రాథమిక తనిఖీ దీన్ని సరిగ్గా చదవలేదు. కింద AI రెండో అభిప్రాయం తీసుకోండి.',
+    sender: "పంపినవారు", senderNote: "మరింత లోతైన తనిఖీ కోసం ఈమెయిల్ పూర్తి హెడర్‌లను పేస్ట్ చేయండి. Gmailలో: ⋮ → Show original. Outlookలో: … → View → View message source."
   },
   ai: {
     title: 'AI రెండో అభిప్రాయం',
@@ -302,10 +339,21 @@ te: {
     http: 'సురక్షిత (https) లింక్ కాదు', long: 'అసాధారణంగా పొడవైన లేదా హైఫన్లు ఉన్న చిరునామా',
     fine: 'తెలిసిన సమస్యలు లేవు, అయినా ఇది సురక్షితమని నిరూపించదు.'
   },
+  snd: {
+    slook: "పంపినవారు {b} లా నటిస్తున్నారు, కానీ ఈమెయిల్ {r} నుండి వచ్చింది",
+    free: "{b} అని చెప్పుకుంటోంది, కానీ ఉచిత {r} ఖాతా నుండి పంపబడింది. నిజమైన సంస్థలు ఇలా చేయవు.",
+    smism: "{b} నుండి అని చెబుతోంది, కానీ ఈమెయిల్ {r} నుండి వచ్చింది",
+    reply: "మీ జవాబు రహస్యంగా వేరే చిరునామాకు వెళ్తుంది: {r}",
+    spf: "SPF తనిఖీలో విఫలం: ఈ డొమైన్ తరఫున ఈమెయిల్ పంపడానికి ఈ సర్వర్‌కు అనుమతి లేదు",
+    dkim: "DKIM తనిఖీలో విఫలం: ఈమెయిల్ డిజిటల్ సంతకం సరిపోలడం లేదు",
+    dmarc: "DMARC తనిఖీలో విఫలం: పంపినవారి సొంత డొమైనే ఈ ఈమెయిల్ నిజమైనది కాదని చెబుతోంది",
+    fine: "పంపినవారిలో ఏ సమస్యా కనబడలేదు."
+  },
   good: {
+    auth: ["ఈమెయిల్ భద్రతా తనిఖీలు పాస్ (SPF, DKIM, DMARC)", "ఈమెయిల్ నిజంగా చూపిన డొమైన్ నుండే వచ్చింది. ఇది ఎవరు పంపారో నిరూపిస్తుంది, మెసేజ్ నిజాయితీగా ఉందని కాదు."],
     code: ['కోడ్ ఎవరికీ చెప్పవద్దని చెబుతోంది', 'సాధారణ OTP మెసేజ్‌లు ఇలాగే చెబుతాయి. అయినా, కాల్ లేదా మెసేజ్ చేసి కోడ్ అడిగేవారికి ఎప్పుడూ చెప్పకండి.'],
     never: ['మీ వివరాలు ఎప్పుడూ అడగమని చెబుతోంది', 'నిజమైన సంస్థలు తరచూ ఈ వాక్యం జోడిస్తాయి. మోసగాళ్లు కూడా కాపీ చేస్తారు, కాబట్టి పంపినవారిని, లింక్‌లను తనిఖీ చేయండి.']
   },
-  ex: ['బకాయి టోల్', 'బాస్‌కు గిఫ్ట్ కార్డులు కావాలి', '“హాయ్ అమ్మా” కొత్త నంబర్', 'పార్సెల్ ఆగిపోయింది', 'ఇమ్మిగ్రేషన్ బెదిరింపు', 'నిజమైన బ్యాంక్ కోడ్', 'తెలుగు బ్యాంక్ మెసేజ్', 'హిందీ కరెంట్ బిల్లు']
+  ex: ['బకాయి టోల్', 'బాస్‌కు గిఫ్ట్ కార్డులు కావాలి', '“హాయ్ అమ్మా” కొత్త నంబర్', 'పార్సెల్ ఆగిపోయింది', 'ఇమ్మిగ్రేషన్ బెదిరింపు', 'నిజమైన బ్యాంక్ కోడ్', 'తెలుగు బ్యాంక్ మెసేజ్', 'హిందీ కరెంట్ బిల్లు', "నకిలీ PayPal ఈమెయిల్"]
 }
 };
