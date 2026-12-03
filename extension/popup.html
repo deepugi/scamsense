@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+body{width:320px;margin:0;font:14px/1.5 system-ui,sans-serif;color:#121212;background:#fff;border-top:6px solid #cc1f17}
+main{padding:14px 16px 16px}
+h1{font-size:20px;margin:0 0 4px}
+p{margin:0 0 10px;color:#575757}
+textarea{width:100%;box-sizing:border-box;min-height:120px;font:14px/1.4 system-ui,sans-serif;border:1.5px solid #e2e2de;border-radius:8px;padding:8px;resize:vertical}
+button{margin-top:10px;width:100%;min-height:40px;border:0;border-radius:8px;background:#121212;color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+small{display:block;margin-top:10px;color:#575757}
+</style>
+</head>
+<body>
+<main>
+  <h1>ScamSense</h1>
+  <p>Paste a suspicious message, or right-click any text or link on a page.</p>
+  <textarea id="msg" placeholder="Paste the message here…" autofocus></textarea>
+  <button id="go">Check message</button>
+  <small>Opens ScamSense in a new tab. The basic check runs in your browser.</small>
+</main>
+<script src="popup.js"></script>
+</body>
+</html>

@@ -1,66 +1,76 @@
 # ScamSense 🛡️
 
-**Paste a suspicious text, email or WhatsApp message. ScamSense points out the warning signs and explains each one in plain English.**
+**Paste a suspicious text, email or WhatsApp message. ScamSense points out the warning signs and explains each one in plain language, in English, Español, हिन्दी or తెలుగు.**
 
-🔗 **Live:** https://scamsense-check.vercel.app
+🔗 **Live:** [scamsense-check.vercel.app](https://scamsense-check.vercel.app)
+🧩 **Chrome extension:** right-click any text or link → "Check with ScamSense" (see [`extension/`](extension))
 
 ![ScamSense preview](og-image.png)
 
 ## Why I built this
 
-Fake toll notices, "package on hold" texts, "Hi Mom, this is my new number" messages and fake IRS/USCIS threats are everywhere. They're easy to spot once you know the tricks, but many parents, grandparents and people new to the country haven't learned them yet. ScamSense explains *why* a message is suspicious, so people learn to spot the next one themselves.
+Fake toll notices, "package on hold" texts, "Hi Mom, this is my new number" messages and fake IRS/USCIS threats are everywhere. They're easy to spot once you know the tricks, but many parents, grandparents and people new to the country haven't learned them yet, and most scam-awareness material is English-only. ScamSense explains *why* a message is suspicious, in the reader's own language, so they learn to spot the next one themselves.
 
 ## Features
 
-- **Clear verdict:** Likely scam / Be careful / No common signs, with a 10-step risk meter
-- **12 categories of warning signs**, each explained in plain English:
-  - Pressure to act fast
-  - Unusual payment methods (gift cards, crypto, wire, Zelle)
-  - Requests for passwords, one-time codes or SSNs
-  - Threats (arrest, deportation, account locked)
-  - Government impersonation (IRS, USCIS, Social Security)
-  - Requests for secrecy
-  - "New number" and family emergency tricks
-  - Too-good-to-be-true offers and "processing fees"
-  - Fake package delivery and unpaid toll notices
-  - Moving you to WhatsApp or Telegram
-  - Easy-money job offers
-  - Generic greetings ("Dear customer")
-- **Link analysis:** shows the real website behind each link and catches:
-  - look-alike brand names (`usps.com-redelivery.info`, `paypa1-secure…`)
-  - links that don't match the company named in the message
-  - shortened links, risky domain endings, raw IP addresses, punycode and non-https links
-- **Good signs too:** recognises normal one-time code messages ("Don't share this code")
-- **The message, marked up:** every red flag highlighted in place
-- **What to do next**, plus a button that copies the result to send to family
-- **Private by design:** everything runs in your browser. Messages are never uploaded or stored.
+- **Instant verdict:** Likely scam / Be careful / No common signs, with a risk meter
+- **12 categories of warning signs**, each explained in plain language: urgency, unusual payment methods (gift cards, crypto, Zelle), requests for codes or SSNs, threats (arrest, deportation), government impersonation, secrecy, "new number" family tricks, too-good-to-be-true offers, fake delivery and toll notices, moving you to WhatsApp or Telegram, easy-money jobs, generic greetings
+- **Link analysis:** shows the real website behind each link and catches look-alike domains (`usps.com-redelivery.info`, `paypa1-secure…`), brand/link mismatches, shortened links, risky domain endings, IP addresses, punycode and non-https links
+- **AI second opinion (optional):** Claude reviews the message to catch new or cleverly worded scams, and reads messages in **any language**
+- **4 languages:** full interface and explanations in English, Spanish, Hindi and Telugu
+- **Chrome extension:** right-click selected text or a link to check it
+- **Family-friendly:** copy a summary to send to a parent, plus clear next steps and how to report
 
-## How it works
+## Architecture
 
-ScamSense is a single, dependency-free HTML file.
-
-1. **Rule engine:** weighted regex patterns for each warning-sign category. Each category counts once, and dangerous combinations (for example, gift-card payment plus urgency) add extra weight.
-2. **Link checker:** extracts URLs (with or without `https://`), finds the registered domain, and compares it with the official domains of brands and agencies. It also checks for digit swaps like `0→o` and `1→l`.
-3. **Scoring:** the warning-sign score and link score are combined, and good signs subtract from it. A score of 6 or more means "Likely scam", 3 or more means "Be careful". Any look-alike link always means "Likely scam".
-
-## Run it locally
-
-```bash
-git clone https://github.com/deepugi/scamsense.git
-cd scamsense
-open index.html      # macOS  (or just double-click the file)
 ```
+Browser (index.html + engine.js + i18n.js)          Vercel serverless (api/explain.js)
+┌──────────────────────────────────────────┐        ┌──────────────────────────────────┐
+│ 1. Rule engine: weighted regex, 12 cats  │        │ rate limit (per IP)              │
+│ 2. Link checker: registered domain,      │  click │ message wrapped as untrusted     │
+│    look-alikes, brand mismatch           │ ─────▶ │ data (prompt-injection safe)     │
+│ 3. Score → verdict (instant, private)    │        │ → Claude API → strict JSON       │
+│ 4. UI in en / es / hi / te               │ ◀───── │ verdict, reasons, advice         │
+└──────────────────────────────────────────┘        └──────────────────────────────────┘
+          ▲
+Chrome extension (right-click) → opens the site with the text in the URL #hash (never sent to a server)
+```
+
+**Why both rules and AI?** Rules are instant, free, private, and explain exactly what they found, which covers most everyday scams. The AI catches what rules can't: new wording, and messages in Hindi, Telugu and other languages. It only runs when the user clicks, so the privacy promise stays honest.
+
+**Privacy:** the basic check never leaves the browser. The AI check sends the message to the Claude API only on click, and nothing is stored or logged.
+
+## Setup
+
+### Deploy (Vercel)
+1. Import this repo in Vercel. No build step is needed.
+2. Get an API key at [console.anthropic.com](https://console.anthropic.com) and **set a monthly spend limit** there.
+3. In Vercel → Settings → Environment Variables, add `ANTHROPIC_API_KEY`, then redeploy.
+
+Optional variables: `ANTHROPIC_MODEL` (default `claude-haiku-5-5`) and `AI_LIMIT_PER_HOUR` (default `15` per IP).
+
+### Run locally
+```bash
+npm i -g vercel
+vercel dev        # serves the site and /api/explain at http://localhost:3000
+node test.js      # rule engine + translation tests
+```
+
+### Install the Chrome extension (developer mode)
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. Click **Load unpacked** and choose the `extension` folder.
+3. Select any text on a page, right-click it and choose **Check with ScamSense**.
 
 ## Roadmap
 
-- [ ] AI explanations for new scam patterns the rules miss
 - [ ] Read screenshots (OCR)
-- [ ] Explanations in Spanish, Hindi and Telugu
-- [ ] Chrome extension: right-click → "Check with ScamSense"
+- [ ] Publish the extension on the Chrome Web Store
+- [ ] Shared rate limit with Upstash Redis
+- [ ] More languages (Tamil, Chinese, Vietnamese…)
 
 ## Disclaimer
 
-ScamSense flags common warning signs. It can miss new tricks and can't prove a message is safe. When in doubt, contact the company or person using a number or website you already trust. Not affiliated with any company or government agency.
+ScamSense flags common warning signs. It can miss new tricks and can't prove a message is safe. When in doubt, contact the company or person using a number or website you already trust. Not affiliated with any company or government agency. Translations were machine-assisted; corrections are welcome.
 
 Report scams in the US at [reportfraud.ftc.gov](https://reportfraud.ftc.gov), and forward scam texts to **7726 (SPAM)**.
 
