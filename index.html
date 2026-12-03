@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScamSense</title>
+<meta name="description" content="Paste a suspicious text or email. ScamSense points out the warning signs and explains each one in plain English. Free, runs in your browser, nothing is stored.">
+<!-- Link preview for LinkedIn, WhatsApp, etc. After you deploy, replace SITE_URL below with your live address, e.g. https://scamsense.vercel.app -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="ScamSense: is this message a scam?">
+<meta property="og:description" content="Paste a suspicious text or email. See the warning signs, explained simply. Free, runs in your browser, nothing is stored.">
+<meta property="og:image" content="SITE_URL/og-image.png">
+<meta property="og:url" content="SITE_URL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z' fill='%23cc1f17'/%3E%3Cpath d='m10 16 4 4 8-8' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday safety tool, calm and plain, for parents and newcomers
+   IDEA an inspector's rubber stamp on a suspicious letter
+   PICTURE the verdict stamp + the message itself with red-flag highlights
+   COLOUR white, near-black ink, signal red, caution amber, safe green
+   TYPE Archivo wide 800 for display, Archivo for text
+   LAYOUT laptop: input left, verdict right; phone: title, input, verdict */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111214);--ink:light-dark(#121212,#f2f2f0);--mut:light-dark(#575757,#a8a8a5);--line:light-dark(#e2e2de,#2d2e31);--pan:light-dark(#f5f5f2,#1a1b1e);--red:light-dark(#cc1f17,#ff5c50);--amb:light-dark(#9a6500,#f2b234);--grn:light-dark(#0d7a42,#43cf87);--blu:light-dark(#0a55d6,#6aa1ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{border-top:10px solid var(--red);padding-bottom:8px}
+.hd .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px}
+.hd h1{font-size:clamp(36px,5vw,52px)}
+.hd p{margin:8px 0 0;max-width:60ch;color:var(--mut);font-size:17px}
+.priv{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;white-space:nowrap}
+.priv svg{flex:none}
+</style>
+<header class="band hd">
+  <div class="wrap">
+    <div>
+      <h1>ScamSense</h1>
+      <p>Paste a text, email or WhatsApp message. ScamSense points out the warning signs and explains each one in plain English.</p>
+    </div>
+    <div class="priv"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><rect x="1" y="8" width="14" height="9" rx="2" fill="var(--grn)"/><path d="M4 8V5.5a4 4 0 0 1 8 0V8" fill="none" stroke="var(--grn)" stroke-width="2"/></svg>Runs in your browser. Nothing is sent or saved.</div>
+  </div>
+</header>
+
+<style>
+.tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}}
+.inp label{display:block;font-weight:700;margin-bottom:8px}
+textarea{width:100%;min-height:230px;resize:vertical;font:16px/1.5 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--pan);border:1.5px solid var(--line);border-radius:10px;padding:14px}
+.ex{margin-top:16px}
+.ex p{margin:0 0 8px;font-size:14px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px}
+.chips button:hover{border-color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.go{min-height:48px;padding:0 22px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:700;font-size:16px}
+.ghost{min-height:48px;padding:0 18px;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-weight:600}
+.ghost:hover{border-color:var(--ink)}
+</style>
+<main class="band" style="padding-top:12px">
+<div class="wrap tool">
+  <section class="inp" aria-label="Message to check">
+    <label for="msg">Message to check</label>
+    <textarea id="msg" spellcheck="false" placeholder="Paste the suspicious message here…"></textarea>
+    <div class="ex">
+      <p>Or try an example (sample messages, not real ones):</p>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="act">
+      <button class="go" id="run">Check message</button>
+      <button class="ghost" id="clr">Clear</button>
+    </div>
+  </section>
+
+<style>
+.res{border:2px solid var(--ink);border-radius:14px;overflow:hidden;scroll-margin-top:12px}
+.vd{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:22px;background:color-mix(in srgb,var(--c) 10%,var(--bg));border-bottom:2px solid var(--ink)}
+.stamp{color:var(--c);border:4px solid var(--c);border-radius:8px;padding:8px 16px;transform:rotate(-4deg);font-stretch:118%;font-weight:800;font-size:clamp(24px,3.4vw,34px);line-height:1;text-transform:uppercase;white-space:nowrap;animation:thud .35s ease-out}
+@keyframes thud{from{transform:rotate(-4deg) scale(1.35);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}
+.vd .sum{flex:1 1 220px}
+.vd .sum b{display:block;font-size:17px}
+.vd .sum span{color:var(--mut);font-size:15px}
+.meter{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin-top:10px;max-width:260px}
+.meter i{height:8px;border-radius:2px;background:var(--line)}
+.meter i.on{background:var(--c)}
+.body{padding:22px;display:grid;gap:24px}
+.body h3{font-size:20px;margin-bottom:10px}
+.fl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.fl li{border-left:4px solid var(--fc);padding:4px 0 4px 14px}
+.fl b{font-size:16px}
+.fl q{display:inline;font-size:14px;background:color-mix(in srgb,var(--fc) 14%,transparent);border-radius:4px;padding:1px 6px;margin:0 4px 0 0;quotes:'“' '”'}
+.fl p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.hits{margin-top:4px;display:flex;flex-wrap:wrap;gap:4px}
+.lk{display:grid;gap:10px}
+.lk div{background:var(--pan);border-radius:10px;padding:12px 14px}
+.lk code{font:14px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.lk code b{color:var(--red);font-weight:700}
+.lk ul{margin:6px 0 0;padding-left:20px;font-size:15px}
+.lk .fine{color:var(--grn)}
+.mx{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--pan);border-radius:10px;padding:14px;font-size:16px;margin:0}
+mark{color:inherit;border-radius:3px;padding:0 2px;background:color-mix(in srgb,var(--mc) 24%,transparent);box-shadow:inset 0 -2px 0 var(--mc)}
+.legend{font-size:13px;color:var(--mut);margin-top:6px}
+.todo{margin:0;padding-left:22px;display:grid;gap:6px}
+.good li{border-left-color:var(--grn)}
+.copy{justify-self:start}
+.empty{padding:40px 22px;color:var(--mut);text-align:center}
+</style>
+  <section class="res" id="res" aria-live="polite"></section>
+</div>
+</main>
+
+<style>
+.how{background:var(--pan);border-top:1.5px solid var(--line)}
+.how h2{font-size:clamp(26px,3vw,34px);margin-bottom:20px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols h3{font-size:18px;margin-bottom:6px}
+.cols p{margin:0;color:var(--mut)}
+.ft{font-size:14px;color:var(--mut);margin-top:28px;max-width:80ch}
+</style>
+<section class="band how">
+  <div class="wrap">
+    <h2>How ScamSense checks a message</h2>
+    <div class="cols">
+      <div><h3>12 kinds of warning signs</h3><p>Rush and pressure, odd payment methods like gift cards or crypto, requests for codes or passwords, fake government threats, “new number” family tricks, fake delivery and toll notices, and more.</p></div>
+      <div><h3>Every link, taken apart</h3><p>It finds the real website behind each link, look-alike names such as <code>usps.com-redelivery.info</code>, shortened links, risky endings, and links that don’t match the company named.</p></div>
+      <div><h3>Private by design</h3><p>All checks run on your own device. The message is never uploaded, stored or shared, so it’s safe to paste even messages with personal details.</p></div>
+    </div>
+    <p class="ft">ScamSense flags common warning signs. It can miss new tricks and can’t prove a message is safe. When in doubt, contact the company or person using a number or website you already trust, or ask someone you trust. Not affiliated with any company or government agency.</p>
+  </div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const F=[
+{k:'pay',t:'Unusual way to pay',w:3,why:`Gift cards, crypto, wire transfers and payment apps are almost impossible to get back. No government office or real business asks to be paid this way.`,p:/\b(gift ?cards?|itunes cards?|google play cards?|steam cards?|prepaid (debit )?cards?|bitcoin|btc|crypto(currency)?|usdt|wire transfer|western union|moneygram|zelle|venmo|cash ?app|scratch (off )?the codes?|photos? of the (cards?|codes?))\b/gi},
+{k:'info',t:'Asks for private information',w:3,why:`Banks, employers and government offices never ask for passwords, one-time codes or your Social Security number by text or email.`,p:/\b((send|share|give|tell|provide|reply with|confirm|enter|verify|update)( me| us)? (your |the |that )?(password|passcode|pin|otp|one[- ]time (pass)?code|verification code|security code|code (you|we) (just )?(received|sent)|ssn|social security( number)?|bank (account|details|info)|routing number|card (number|details)|cvv|login( details)?|account( details)?|date of birth|identity|personal (info|information|details)))\b/gi},
+{k:'threat',t:'Threats or scary consequences',w:3,why:`Threats of arrest, deportation, lawsuits or a locked account are meant to frighten you into paying fast. Real agencies follow a legal process, usually by mail.`,p:/\b(arrest(ed)?|warrant|deport(ed|ation)?|lawsuit|legal action|jail|prison|suspen(d|ded|sion)|(account|card|service|license) (will be |has been |is )?(locked|closed|blocked|terminated|frozen|disabled|suspended)|late fees?|penalt(y|ies)|fined|seized|revoked)\b/gi},
+{k:'secret',t:'Asks you to keep it secret',w:3,why:`Scammers want secrecy so a friend or family member can’t warn you. Anyone honest is fine with you checking first.`,p:/\b(keep (this|it) (between us|secret|confidential|private|quiet)|don'?t tell (anyone|anybody|your)|do not tell|don'?t (call|talk to) (anyone|the bank|your)|this is confidential|between (you and me|us for now))\b/gi},
+{k:'family',t:'“New number” or family emergency',w:3,why:`A common trick: someone pretends to be your child, grandchild or friend on a new number and asks for money. Call them on the number you already have before doing anything.`,p:/\b(hi (mom|mum|dad|grandma|grandpa|amma|nana)|(this is|it'?s) my new number|new (phone )?number|lost my phone|(dropped|broke) my phone|phone (is )?(broken|died)|i'?m in (trouble|jail|the hospital)|need (your )?help (urgently|now)|i'?ll pay you back)\b/gi},
+{k:'gov',t:'Claims to be a government agency',w:2,why:`Scammers pose as the IRS, USCIS, Social Security or police because people fear them. These agencies contact you by mail first and never demand instant payment by text.`,p:/\b(irs|internal revenue|uscis|immigration (office|officer|services|department)|social security administration|ssa|medicare|fbi|homeland security|customs|dmv|bmv|police department|sheriff'?s office|court (notice|summons)|federal agent)\b/gi},
+{k:'urg',t:'Pressure to act fast',w:2,why:`Scammers rush you so you don’t stop to think or check with someone. Real companies give you time.`,p:/\b(urgent(ly)?|immediately|right away|act now|asap|final (notice|warning|reminder)|last (chance|warning)|expires? (today|soon)|within \d+ ?(hours?|hrs?|minutes?|mins?|days?)|today only|by end of (the )?day|before it'?s too late)\b/gi},
+{k:'prize',t:'Too good to be true',w:2,why:`Surprise winnings, refunds or easy money are bait. If you didn’t enter, you didn’t win, and real refunds don’t need a fee first.`,p:/\b(you('ve| have)? won|winner|congratulations|lottery|sweepstakes|prize|claim (your|now)|unclaimed|cash reward|free (gift|iphone|money)|tax refund|inheritance|guaranteed (returns?|profits?|income)|double your (money|investment)|risk[- ]free|(processing|release|clearance|correction|unlock) fee)\b/gi},
+{k:'deliv',t:'Package or toll problem',w:2,why:`Fake delivery and unpaid-toll texts are among the most common scams today. Check by typing the carrier’s or toll agency’s website yourself, not through the link.`,p:/\b(delivery (failed|attempt|problem|issue)|(package|parcel|shipment) (is )?(on hold|held|pending|could not be delivered|undeliverable)|redeliver(y)?|incomplete address|address (is )?(incomplete|invalid)|unpaid tolls?|toll (balance|charges?|notice)|outstanding (toll|balance))\b/gi},
+{k:'channel',t:'Moves you to another app',w:2,why:`Asking you to switch to WhatsApp, Telegram or Signal helps scammers dodge spam filters and keeps you away from official channels.`,p:/\b((text|message|contact|add|reach|chat with) (me|us) (on|via|through) (whatsapp|telegram|signal|wechat)|on (whatsapp|telegram))\b/gi},
+{k:'job',t:'Easy-money job offer',w:2,why:`Jobs that pay a lot for little work, “tasks” or reviews, especially from a stranger, usually end with you paying them.`,p:/\b(work from home|earn \$?\d[\d,]* ?(\/|a|per)? ?(day|hour|week)|part[- ]time (job|opportunity)|daily pay|tasks? (job|platform)|hiring (now|immediately)|no experience (needed|required))\b/gi},
+{k:'generic',t:'Generic greeting',w:1,why:`Real companies usually use your name. “Dear customer” means the same message probably went to thousands of people.`,p:/\b(dear (customer|user|client|member|sir\/madam|sir or madam|account holder|valued customer)|valued customer|attention customer)\b/gi},
+{k:'brand',t:'Uses a well-known company name',w:1,why:`Scammers borrow the names of banks and big brands. On its own this means little; it matters when a link doesn’t go to that company’s real website.`,p:/\b(amazon|apple|icloud|paypal|microsoft|netflix|usps|fedex|dhl|chase|wells fargo|bank of america|capital one|venmo|coinbase|google|walmart|ohio turnpike|e-?zpass)\b/gi}
+];
+const BR={amazon:['amazon.com'],apple:['apple.com','icloud.com'],paypal:['paypal.com'],microsoft:['microsoft.com','live.com','office.com','outlook.com'],netflix:['netflix.com'],usps:['usps.com'],ups:['ups.com'],fedex:['fedex.com'],dhl:['dhl.com'],chase:['chase.com'],wellsfargo:['wellsfargo.com'],bankofamerica:['bankofamerica.com'],capitalone:['capitalone.com'],venmo:['venmo.com'],coinbase:['coinbase.com'],google:['google.com'],walmart:['walmart.com'],ohioturnpike:['ohioturnpike.org'],ezpass:['ezpassoh.com','e-zpassny.com','ezpassnj.com'],irs:['irs.gov'],uscis:['uscis.gov'],ssa:['ssa.gov']};
+const NM={amazon:'Amazon',apple:'Apple',paypal:'PayPal',microsoft:'Microsoft',netflix:'Netflix',usps:'USPS',ups:'UPS',fedex:'FedEx',dhl:'DHL',chase:'Chase',wellsfargo:'Wells Fargo',bankofamerica:'Bank of America',capitalone:'Capital One',venmo:'Venmo',coinbase:'Coinbase',google:'Google',walmart:'Walmart',ohioturnpike:'Ohio Turnpike',ezpass:'E-ZPass',irs:'IRS',uscis:'USCIS',ssa:'Social Security'};
+const MENT=[['amazon',/\bamazon\b/i],['apple',/\b(apple|icloud)\b/i],['paypal',/\bpaypal\b/i],['microsoft',/\bmicrosoft\b/i],['netflix',/\bnetflix\b/i],['usps',/\busps\b/i],['fedex',/\bfedex\b/i],['dhl',/\bdhl\b/i],['chase',/\bchase (bank|account|card)|\bchase:/i],['wellsfargo',/\bwells fargo\b/i],['bankofamerica',/\bbank of america\b/i],['capitalone',/\bcapital one\b/i],['coinbase',/\bcoinbase\b/i],['walmart',/\bwalmart\b/i],['ohioturnpike',/\bohio turnpike\b/i],['ezpass',/\be-?zpass\b/i],['irs',/\b(irs|internal revenue)\b/i],['uscis',/\buscis\b/i],['ssa',/\bsocial security administration\b/i]];
+const SHORT=new Set(['bit.ly','tinyurl.com','t.co','goo.gl','is.gd','ow.ly','rebrand.ly','cutt.ly','shorturl.at','tiny.cc','rb.gy','t.ly','s.id','buff.ly','bl.ink']);
+const RISKY=new Set(['top','xyz','icu','click','live','shop','buzz','cyou','vip','sbs','cfd','rest','bond','online','site','info','tk','ml','ga','cf','gq','win','loan','support','help','world','today','club','link']);
+const URLRE=/\b(?:https?:\/\/[^\s<>"')\]]+|(?:www\.)?(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+(?:com|org|net|gov|edu|info|io|co|us|me|top|xyz|icu|click|live|shop|buzz|cyou|vip|sbs|cfd|rest|bond|online|site|app|link|ly|gl|at|cc|ru|cn|tk|ml|ga|cf|gq|in|uk|ca|biz|support|help|world|pro|today|win|loan|club|id)\b(?:\/[^\s<>"')\]]*)?)/gi;
+
+const regDom=h=>{const l=h.split('.');const two=l.slice(-2).join('.');return /^(co|com|org|net|gov)\.[a-z]{2}$/.test(two)&&l.length>2?l.slice(-3).join('.'):two};
+const isOff=(h,b)=>BR[b].some(d=>h===d||h.endsWith('.'+d));
+const deSub=s=>s.replace(/0/g,'o').replace(/1/g,'l').replace(/3/g,'e').replace(/5/g,'s').replace(/rn/g,'m');
+
+function link(raw,ment){
+  let u=raw.replace(/[.,;:!?]+$/,'');const sch=/^https?:\/\//i.test(u);
+  let h='';try{h=new URL(sch?u:'http://'+u).hostname.toLowerCase()}catch(e){return null}
+  h=h.replace(/^www\./,'');const reg=regDom(h),iss=[];let look=null;
+  if(/^\d+\.\d+\.\d+\.\d+$/.test(h))iss.push(['Uses a raw number address instead of a website name',3]);
+  if(h.includes('xn--'))iss.push(['Uses hidden look-alike letters (punycode)',3]);
+  if(SHORT.has(h))iss.push(['Shortened link: hides where it really goes',2]);
+  const toks=[...h.split(/[.-]/),...deSub(h).split(/[.-]/)],cmp=h.replace(/[.-]/g,'')+' '+deSub(h).replace(/[.-]/g,'');
+  for(const b in BR){const hit=b.length<=4?toks.includes(b):cmp.includes(b);if(hit&&!isOff(h,b)){look=b;iss.push([`Pretends to be ${NM[b]}, but the real website is ${reg}`,4]);break}}
+  if(!look&&!SHORT.has(h)){const m=ment.filter(b=>!isOff(h,b));if(m.length&&m.length===ment.length)iss.push([`Message is from “${NM[m[0]]}”, but this link goes to ${reg}`,3])}
+  const tld=h.split('.').pop();if(RISKY.has(tld))iss.push([`Ends in “.${tld}”, an ending scammers use often`,2]);
+  if(/^http:\/\//i.test(u))iss.push(['Not a secure (https) link',1]);
+  if((reg.match(/-/g)||[]).length>=2||h.split('.').length>=5)iss.push(['Unusually long or hyphenated address',1]);
+  return {u,h,reg,iss};
+}
+
+function check(txt){
+  const ranges=[],flags=[];
+  for(const f of F){f.p.lastIndex=0;const hits=[];let m;while(m=f.p.exec(txt)){hits.push(m[0]);ranges.push({s:m.index,e:m.index+m[0].length,k:f.w>=3?'r':'a',t:f.t});if(!m[0])f.p.lastIndex++}
+    if(hits.length)flags.push({...f,hits:[...new Set(hits.map(x=>x.trim()))].slice(0,3)})}
+  const ment=MENT.filter(([,r])=>r.test(txt)).map(([b])=>b);
+  const links=[];URLRE.lastIndex=0;let m;
+  while(m=URLRE.exec(txt)){if(txt[m.index-1]==='@')continue;const L=link(m[0],ment);if(!L)continue;links.push(L);ranges.push({s:m.index,e:m.index+L.u.length,k:L.iss.length?'r':'b',t:'Link'})}
+  const good=[];
+  if(/\b(do not|don'?t|never) share (this|the|your) (code|otp|pin|passcode)\b/i.test(txt))good.push(['Tells you not to share the code','Normal one-time code messages say this. Still: never read the code out to anyone who calls or texts asking for it.']);
+  if(/\b(we|will) never (call|ask|text|email)\b/i.test(txt))good.push(['Says they will never ask for your details','Real companies often add this line. Scammers sometimes copy it, so still check the sender and any link.']);
+  let sc=flags.reduce((a,f)=>a+f.w,0);
+  const has=k=>flags.some(f=>f.k===k);
+  if(has('pay')&&(has('urg')||has('secret')||has('gov')||has('threat')))sc+=2;
+  sc+=Math.min(6,links.reduce((a,L)=>a+L.iss.reduce((b,i)=>b+i[1],0),0));
+  sc-=good.length*2;sc=Math.max(0,sc);
+  let lv=sc>=6?'red':sc>=3?'amb':'grn';
+  if(links.some(L=>L.iss.some(i=>i[1]>=4)))lv='red';
+  flags.sort((a,b)=>b.w-a.w);
+  return {flags,links,good,sc,lv,ranges};
+}
+
+function hl(txt,rs){
+  rs.sort((a,b)=>a.s-b.s||b.e-a.e);let out='',i=0;
+  for(const r of rs){if(r.s<i)continue;out+=esc(txt.slice(i,r.s));const c=r.k==='r'?'var(--red)':r.k==='b'?'var(--blu)':'var(--amb)';out+=`<mark style="--mc:${c}" title="${esc(r.t)}">${esc(txt.slice(r.s,r.e))}</mark>`;i=r.e}
+  return out+esc(txt.slice(i));
+}
+
+const V={red:['Likely scam','Several strong warning signs. Do not reply, click or pay.','var(--red)'],amb:['Be careful','Some warning signs. Check with the company or person another way before acting.','var(--amb)'],grn:['No common signs','We didn’t find the usual scam signs. That doesn’t prove it’s safe.','var(--grn)']};
+const TODO={red:['Don’t click any link, reply, or call a number in the message.','Never pay with gift cards, crypto, wire transfers or Zelle to someone who contacted you.','Contact the company yourself, using the number on your card, bill or their official website.','Forward scam texts to 7726 (SPAM) and report them at reportfraud.ftc.gov.','Already paid or shared details? Call your bank now, change your passwords, and keep the message as evidence.'],amb:['Don’t use links or numbers in the message. Look the company up yourself.','If it claims to be family or a friend, call them on the number you already have.','Ask someone you trust to look at it before you act.'],grn:['If it asks for money or personal details later, check again.','When in doubt, contact the sender through a website or number you already know.']};
+
+let last=null;
+function render(){
+  const txt=$('#msg').value,R=$('#res');
+  if(!txt.trim()){R.innerHTML='<div class="empty">Paste a message on the left, or pick an example, to see what ScamSense finds.</div>';last=null;return}
+  const r=check(txt),v=V[r.lv];last={r,txt};
+  const on=Math.max(1,Math.min(10,Math.round(r.sc)));
+  let h=`<div class="vd" style="--c:${v[2]}"><div class="stamp" key="${Math.random()}">${v[0]}</div><div class="sum"><b>${v[1]}</b><span>${r.flags.length} warning sign${r.flags.length===1?'':'s'} · ${r.links.length} link${r.links.length===1?'':'s'} checked</span><div class="meter" aria-label="Risk ${on} of 10">${Array.from({length:10},(_,i)=>`<i class="${i<on?'on':''}"></i>`).join('')}</div></div></div><div class="body">`;
+  if(r.flags.length)h+=`<div><h3>Warning signs</h3><ul class="fl">${r.flags.map(f=>`<li style="--fc:${f.w>=3?'var(--red)':'var(--amb)'}"><b>${esc(f.t)}</b><div class="hits">${f.hits.map(x=>`<q>${esc(x)}</q>`).join('')}</div><p>${esc(f.why)}</p></li>`).join('')}</ul></div>`;
+  if(r.links.length)h+=`<div><h3>Links</h3><div class="lk">${r.links.map(L=>{const i=L.h.lastIndexOf(L.reg);const hh=esc(L.h.slice(0,i))+'<b>'+esc(L.reg)+'</b>';return `<div><code>${hh}${esc(L.u.slice(L.u.toLowerCase().indexOf(L.h)+L.h.length))}</code>${L.iss.length?`<ul>${L.iss.map(x=>`<li>${esc(x[0])}</li>`).join('')}</ul>`:`<ul><li class="fine">No known problems, but that doesn’t prove it’s safe.</li></ul>`}</div>`}).join('')}</div><p class="legend">The bold part is the real website. Everything before it can be made up by anyone.</p></div>`;
+  if(r.good.length)h+=`<div><h3>Good signs</h3><ul class="fl good">${r.good.map(g=>`<li><b>${esc(g[0])}</b><p>${esc(g[1])}</p></li>`).join('')}</ul></div>`;
+  h+=`<div><h3>The message, marked up</h3><pre class="mx">${hl(txt,r.ranges)}</pre><p class="legend">Red: strong warning sign. Amber: be careful. Hover or tap a mark to see why.</p></div>`;
+  h+=`<div><h3>What to do</h3><ol class="todo">${TODO[r.lv].map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`;
+  h+=`<button class="ghost copy" id="cp">Copy result to send to family</button></div>`;
+  R.innerHTML=h;R.style.setProperty('--c',v[2]);
+  $('#cp').onclick=copy;
+}
+async function copy(){
+  if(!last)return;const {r}=last,b=$('#cp');
+  const t=`ScamSense check: ${V[r.lv][0].toUpperCase()}\n${V[r.lv][1]}\n`+(r.flags.length?`\nWarning signs:\n${r.flags.map(f=>`- ${f.t} (“${f.hits[0]}”)`).join('\n')}\n`:'')+(r.links.some(L=>L.iss.length)?`\nLink problems:\n${r.links.flatMap(L=>L.iss.map(i=>`- ${i[0]}`)).join('\n')}\n`:'')+`\nWhat to do:\n${TODO[r.lv].map(x=>`- ${x}`).join('\n')}`;
+  try{await navigator.clipboard.writeText(t);b.textContent='Copied ✓'}catch(e){b.textContent='Copy not allowed here: select the text instead'}
+  setTimeout(()=>{b.textContent='Copy result to send to family'},2200);
+}
+
+const S=[
+['Unpaid toll',`Ohio Turnpike: You have an unpaid toll balance of $4.15. Pay within 24 hours to avoid a $50 late fee and license suspension: https://ohioturnpike-tolls.top/pay`],
+['Boss needs gift cards',`Hi, are you free? I'm stuck in a meeting and need you to buy 5 Apple gift cards ($100 each) for a client right away. Scratch the codes and send me photos of the cards. Keep this between us for now, I'll explain later.`],
+['“Hi Mom” new number',`Hi Mom, this is my new number, I dropped my phone in water 😩 Can you text me on WhatsApp? I need to pay a bill urgently today, I'll pay you back tomorrow`],
+['Package on hold',`USPS: Your package is on hold due to an incomplete address. Please update within 12 hours or it will be returned: usps.com-redelivery.info/track`],
+['Immigration threat',`USCIS NOTICE: Dear customer, your immigration file has an error. Failure to pay the $980 correction fee via Zelle today will result in deportation. Do not tell anyone until the case is closed. Call Officer Daniels at 202-555-0147.`],
+['Real bank code',`Chase: Your one-time verification code is 482913. Don't share this code with anyone. We will never call you to ask for it.`]
+];
+$('#chips').innerHTML=S.map((s,i)=>`<button data-i="${i}" aria-pressed="false">${esc(s[0])}</button>`).join('');
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#msg').value=S[+b.dataset.i][1];mark(+b.dataset.i);render()};
+const mark=i=>document.querySelectorAll('#chips button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+let tm;$('#msg').addEventListener('input',()=>{mark(-1);clearTimeout(tm);tm=setTimeout(render,300)});
+$('#run').onclick=()=>{render();if(innerWidth<860)$('#res').scrollIntoView({behavior:'smooth'})};
+$('#clr').onclick=()=>{$('#msg').value='';mark(-1);render();$('#msg').focus()};
+$('#msg').value=S[0][1];mark(0);render();
+}
+</script>
+</body>
+</html>
