@@ -29,6 +29,7 @@ const cases = [
   ['look-alike sender domain', 'PayPal <service@paypa1-security.com>\nPlease review your account.', 'red'],
   ['dmarc fail', 'From: Amazon <orders@amazon.com>\nAuthentication-Results: mx.google.com; dkim=fail; spf=softfail; dmarc=fail\n\nYour refund is ready.', 'red'],
   ['person named Chase on gmail (legit)', 'From: Chase Smith <chase.smith@gmail.com>\nLunch tomorrow? My Amazon order finally came.', 'grn'],
+  ['gmail via bulk mailer + $100 reward', "insightexact@gmail.com via SurveyMonkey <member@surveymonkeyuser.com>\n$100 Reward - Software Developer Interview\nJust click the link, turn on your camera, and answer questions.", 'amb'],
   ['real headers pass (legit)', 'From: Amazon.com <shipment-tracking@amazon.com>\nAuthentication-Results: mx.google.com; dkim=pass; spf=pass; dmarc=pass\n\nYour package has shipped.', 'grn'],
 ];
 for (const [n, t, want] of cases) { const r = check(t); assert.strictEqual(r.lv, want, `${n}: got ${r.lv} (${r.sc})`); console.log(`✓ ${n} → ${r.lv}`); }
@@ -40,6 +41,7 @@ assert.ok(!check('Your package is on hold, update your address').foreign, 'engli
 console.log('✓ non-English messages are detected');
 
 // 4. Every link-issue code the engine can produce has a translation with its placeholders
+for (const l of Object.keys(I18N)) for (const k of ['r', 's']) assert.ok(I18N[l].snd.via.includes(`{${k}}`), l + ' via');
 const r = check('Amazon: http://192.168.4.4/x bit.ly/abc xn--pypal-4ve.com paypal-help-desk-now.top amazon-support.info');
 for (const L of r.links) for (const [code, , p] of L.iss) for (const l of Object.keys(I18N)) {
   const s = I18N[l].link[code]; assert.ok(s, `${l}.${code}`);

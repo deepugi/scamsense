@@ -217,7 +217,7 @@ function hl(txt, rs) {
 
 function aiHtml() {
   const a = T().ai;
-  let h = `<div class="ai"><div class="row"><h3>${esc(a.title)}</h3><button class="aibtn" id="aib" ${aiBusy ? 'disabled' : ''}>${esc(aiBusy ? a.loading : a.btn)}</button></div><p>${esc(a.desc)}</p>`;
+  let h = `<div class="ai"><div class="row"><h3>${esc(a.title)}</h3><button class="aibtn" id="aib" ${aiBusy || (ai && !ai.error) ? 'disabled' : ''}>${esc(aiBusy ? a.loading : a.btn)}</button></div><p>${esc(a.desc)}</p>`;
   if (ai && ai.error) h += `<p class="aierr">${esc(ai.error === 'limit' ? a.limit : a.err)}</p>`;
   else if (ai) {
     const c = ai.verdict === 'scam' ? 'var(--red)' : ai.verdict === 'suspicious' ? 'var(--amb)' : 'var(--grn)';
@@ -254,12 +254,12 @@ function render() {
 }
 
 async function askAI() {
-  if (!cur || aiBusy) return;
+  if (!cur || aiBusy || (ai && !ai.error)) return;
   aiBusy = true; ai = null; $('#aibox').innerHTML = aiHtml();
   const { r, txt } = cur;
   try {
     const res = await fetch('/api/explain', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: txt.slice(0, 4000), lang, rules: { level: r.lv, flags: r.flags.map(f => f.k), links: r.links.map(L => ({ domain: L.reg, issues: L.iss.map(i => i[0]) })) } }) });
-    if (res.status === 429) ai = { error: 'limit' };
+    if (res.status === 429) { let d = {}; try { d = await res.json(); } catch (er) {} ai = { error: d.error === 'daily' ? 'daily' : 'limit' }; }
     else if (!res.ok) ai = { error: 'err' };
     else { const d = await res.json(); ai = ['scam', 'suspicious', 'safe'].includes(d.verdict) ? d : { error: 'err' }; }
   } catch (e) { ai = { error: 'err' }; }

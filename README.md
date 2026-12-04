@@ -48,7 +48,9 @@ Chrome extension (right-click) → opens the site with the text in the URL #hash
 2. Get an API key at [console.anthropic.com](https://console.anthropic.com) and **set a monthly spend limit** there.
 3. In Vercel → Settings → Environment Variables, add `ANTHROPIC_API_KEY`, then redeploy.
 
-Optional variables: `ANTHROPIC_MODEL` (default `claude-haiku-5-5`) and `AI_LIMIT_PER_HOUR` (default `15` per IP).
+Optional variables: `ANTHROPIC_MODEL` (default `claude-haiku-5-5`), `AI_LIMIT_PER_HOUR` (default `10` per visitor) and `AI_LIMIT_PER_DAY` (default `300` for everyone).
+
+**Rate limits:** connect **Upstash Redis** (Vercel → Storage → Upstash → Redis, free tier) so the hourly and daily limits are shared across all server instances. Without it, each instance keeps its own count in memory.
 
 ### Run locally
 ```bash
@@ -66,7 +68,6 @@ node test.js      # rule engine + translation tests
 
 - [ ] Read screenshots (OCR)
 - [ ] Publish the extension on the Chrome Web Store
-- [ ] Shared rate limit with Upstash Redis
 - [ ] More languages (Tamil, Chinese, Vietnamese…)
 
 ## Disclaimer

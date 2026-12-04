@@ -26,6 +26,7 @@ en: {
     btn: 'Get AI second opinion', loading: 'Asking AI…',
     err: 'The AI check isn’t available right now. The basic check above still works.',
     limit: 'Too many AI checks in a short time. Please wait a few minutes.',
+    daily: "The free AI checks for today have run out. The basic check above still works. Please try again tomorrow.",
     scam: 'AI says: likely scam', suspicious: 'AI says: be careful', safe: 'AI says: probably fine',
     why: 'Why', next: 'What to do'
   },
@@ -80,6 +81,7 @@ en: {
     spf: "Failed the SPF check: this server isn’t allowed to send email for this domain",
     dkim: "Failed the DKIM check: the email’s digital signature doesn’t match",
     dmarc: "Failed the DMARC check: the sender’s own domain says this email is not genuine",
+    via: "Sent by a personal {r} account through a bulk email service ({s}). Real companies send from their own domain.",
     fine: "No problems found with the sender."
   },
   good: {
@@ -115,6 +117,7 @@ es: {
     btn: 'Pedir segunda opinión con IA', loading: 'Consultando a la IA…',
     err: 'La revisión con IA no está disponible ahora. La revisión básica de arriba sigue funcionando.',
     limit: 'Demasiadas revisiones con IA en poco tiempo. Espere unos minutos.',
+    daily: "Las revisiones gratuitas con IA de hoy se agotaron. La revisión básica de arriba sigue funcionando. Intente de nuevo mañana.",
     scam: 'La IA dice: probable estafa', suspicious: 'La IA dice: tenga cuidado', safe: 'La IA dice: probablemente está bien',
     why: 'Por qué', next: 'Qué hacer'
   },
@@ -169,6 +172,7 @@ es: {
     spf: "No pasó la verificación SPF: este servidor no puede enviar correos por este dominio",
     dkim: "No pasó la verificación DKIM: la firma digital del correo no coincide",
     dmarc: "No pasó la verificación DMARC: el propio dominio del remitente dice que este correo no es auténtico",
+    via: "Enviado por una cuenta personal de {r} a través de un servicio de correo masivo ({s}). Las empresas reales envían desde su propio dominio.",
     fine: "No encontramos problemas con el remitente."
   },
   good: {
@@ -204,6 +208,7 @@ hi: {
     btn: 'AI से दूसरी राय लें', loading: 'AI से पूछ रहे हैं…',
     err: 'AI जांच अभी उपलब्ध नहीं है। ऊपर वाली बेसिक जांच अब भी काम करती है।',
     limit: 'कम समय में बहुत ज़्यादा AI जांच। कृपया कुछ मिनट रुकें।',
+    daily: "आज की मुफ्त AI जांच खत्म हो गई हैं। ऊपर वाली बेसिक जांच अब भी काम करती है। कृपया कल फिर कोशिश करें।",
     scam: 'AI के अनुसार: शायद ठगी है', suspicious: 'AI के अनुसार: सावधान रहें', safe: 'AI के अनुसार: शायद ठीक है',
     why: 'क्यों', next: 'क्या करें'
   },
@@ -258,6 +263,7 @@ hi: {
     spf: "SPF जांच में फेल: इस सर्वर को इस डोमेन की ओर से ईमेल भेजने की अनुमति नहीं है",
     dkim: "DKIM जांच में फेल: ईमेल का डिजिटल सिग्नेचर मेल नहीं खाता",
     dmarc: "DMARC जांच में फेल: भेजने वाले का अपना डोमेन कहता है कि यह ईमेल असली नहीं है",
+    via: "एक निजी {r} अकाउंट से, बल्क ईमेल सेवा ({s}) के ज़रिए भेजा गया। असली कंपनियां अपने खुद के डोमेन से भेजती हैं।",
     fine: "भेजने वाले में कोई समस्या नहीं मिली।"
   },
   good: {
@@ -293,6 +299,7 @@ te: {
     btn: 'AI రెండో అభిప్రాయం తీసుకోండి', loading: 'AIని అడుగుతున్నాం…',
     err: 'AI తనిఖీ ఇప్పుడు అందుబాటులో లేదు. పైన ఉన్న ప్రాథమిక తనిఖీ పనిచేస్తుంది.',
     limit: 'తక్కువ సమయంలో చాలా AI తనిఖీలు. దయచేసి కొన్ని నిమిషాలు ఆగండి.',
+    daily: "ఈరోజు ఉచిత AI తనిఖీలు అయిపోయాయి. పైన ఉన్న ప్రాథమిక తనిఖీ పనిచేస్తుంది. దయచేసి రేపు మళ్లీ ప్రయత్నించండి.",
     scam: 'AI ప్రకారం: మోసం అయ్యే అవకాశం ఎక్కువ', suspicious: 'AI ప్రకారం: జాగ్రత్తగా ఉండండి', safe: 'AI ప్రకారం: బహుశా సురక్షితం',
     why: 'ఎందుకు', next: 'ఏమి చేయాలి'
   },
@@ -347,6 +354,7 @@ te: {
     spf: "SPF తనిఖీలో విఫలం: ఈ డొమైన్ తరఫున ఈమెయిల్ పంపడానికి ఈ సర్వర్‌కు అనుమతి లేదు",
     dkim: "DKIM తనిఖీలో విఫలం: ఈమెయిల్ డిజిటల్ సంతకం సరిపోలడం లేదు",
     dmarc: "DMARC తనిఖీలో విఫలం: పంపినవారి సొంత డొమైనే ఈ ఈమెయిల్ నిజమైనది కాదని చెబుతోంది",
+    via: "వ్యక్తిగత {r} ఖాతా నుండి, బల్క్ ఈమెయిల్ సేవ ({s}) ద్వారా పంపబడింది. నిజమైన సంస్థలు తమ సొంత డొమైన్ నుండి పంపుతాయి.",
     fine: "పంపినవారిలో ఏ సమస్యా కనబడలేదు."
   },
   good: {

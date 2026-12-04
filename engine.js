@@ -9,7 +9,7 @@ const F = [
   { k: 'family', w: 3, p: /\b(hi (mom|mum|dad|grandma|grandpa|amma|nana)|(this is|it'?s) my new number|new (phone )?number|lost my phone|(dropped|broke) my phone|phone (is )?(broken|died)|i'?m in (trouble|jail|the hospital)|need (your )?help (urgently|now)|i'?ll pay you back)\b/gi },
   { k: 'gov', w: 2, p: /\b(irs|internal revenue|uscis|immigration (office|officer|services|department)|social security administration|ssa|medicare|fbi|homeland security|customs|dmv|bmv|police department|sheriff'?s office|court (notice|summons)|federal agent)\b/gi },
   { k: 'urg', w: 2, p: /\b(urgent(ly)?|immediately|right away|act now|asap|final (notice|warning|reminder)|last (chance|warning)|expires? (today|soon)|within \d+ ?(hours?|hrs?|minutes?|mins?|days?)|today only|by end of (the )?day|before it'?s too late)\b/gi },
-  { k: 'prize', w: 2, p: /\b(you('ve| have)? won|winner|congratulations|lottery|sweepstakes|prize|claim (your|now)|unclaimed|cash reward|free (gift|iphone|money)|tax refund|inheritance|guaranteed (returns?|profits?|income)|double your (money|investment)|risk[- ]free|(processing|release|clearance|correction|unlock) fee)\b/gi },
+  { k: 'prize', w: 2, p: /(?:\b|(?=\$))(you('ve| have)? won|winner|congratulations|lottery|sweepstakes|prize|claim (your|now)|unclaimed|cash reward|free (gift|iphone|money)|tax refund|inheritance|guaranteed (returns?|profits?|income)|double your (money|investment)|risk[- ]free|(processing|release|clearance|correction|unlock) fee|\$\d[\d,]*\s*(reward|bonus|incentive)|paid (interview|survey|study|research))\b/gi },
   { k: 'deliv', w: 2, p: /\b(delivery (failed|attempt|problem|issue)|(package|parcel|shipment) (is )?(on hold|held|pending|could not be delivered|undeliverable)|redeliver(y)?|incomplete address|address (is )?(incomplete|invalid)|unpaid tolls?|toll (balance|charges?|notice)|outstanding (toll|balance))\b/gi },
   { k: 'channel', w: 2, p: /\b((text|message|contact|add|reach|chat with) (me|us) (on|via|through) (whatsapp|telegram|signal|wechat)|on (whatsapp|telegram))\b/gi },
   { k: 'job', w: 2, p: /\b(work from home|earn \$?\d[\d,]* ?(\/|a|per)? ?(day|hour|week)|part[- ]time (job|opportunity)|daily pay|tasks? (job|platform)|hiring (now|immediately)|no experience (needed|required))\b/gi },
@@ -50,10 +50,13 @@ function header(txt, name) { const m = txt.match(new RegExp('^\\s*' + name + '\\
 function sender(txt, ment) {
   let line = header(txt, 'From');
   if (!line) { const m = txt.match(/^[^\n<>]{0,60}<[^\s<>@]+@[a-z0-9.-]+\.[a-z]{2,}>/im); if (m) line = m[0].trim(); }
-  const am = line.match(ADDR); if (!am) return null;
+  // The real sending address is the one in <angle brackets>; Gmail shows "x@gmail.com via Service <real@service.com>".
+  const am = line.match(/<\s*([^\s<>"@,;:]+@([a-z0-9-]+(?:\.[a-z0-9-]+)+))\s*>/i) || line.match(ADDR); if (!am) return null;
   const addr = am[1].toLowerCase(), dom = am[2].toLowerCase(), reg = regDom(dom);
   const name = line.replace(am[0], '').replace(/[<>"]/g, '').trim();
   const iss = [], good = [];
+  const via = name.match(/([^\s<>"@,;:]+@([a-z0-9-]+(?:\.[a-z0-9-]+)+))\s+via\s+(.+)$/i);
+  if (via && FREE.has(regDom(via[2].toLowerCase()))) iss.push(['via', 2, { r: regDom(via[2].toLowerCase()), s: via[3].trim() }]);
   // Only the display name counts as "claiming" a brand: a friend's Gmail that mentions "my Amazon order" is fine.
   const nm = name + (/[:]$/.test(name) ? '' : ':');
   const claimed = (MENT.find(([, r]) => r.test(nm)) || [])[0] || null;
